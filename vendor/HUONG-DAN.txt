@@ -1,0 +1,19 @@
+BOOTSTRAP DÙNG OFFLINE - bỏ 3 nhóm file sau vào đúng chỗ (chỉ cần làm 1 lần)
+
+1) CSS  -> vendor/bootstrap/css/bootstrap.min.css
+   Tải: https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css
+   (mở link, bấm chuột phải > Save as)
+
+2) JS   -> vendor/bootstrap/js/bootstrap.bundle.min.js   (ĐÃ CÓ SẴN, bản 5.3.2)
+   Muốn dùng 5.3.3: https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js
+
+3) Icons -> vendor/bootstrap-icons/bootstrap-icons.min.css
+            vendor/bootstrap-icons/fonts/bootstrap-icons.woff2
+            vendor/bootstrap-icons/fonts/bootstrap-icons.woff
+   Tải: https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css
+        https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/fonts/bootstrap-icons.woff2
+        https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/fonts/bootstrap-icons.woff
+   (Hoặc tải trọn bộ: https://github.com/twbs/icons/releases, lấy thư mục font/)
+
+Sau khi bỏ đủ file, trang tự dùng file trong source. Trong các file HTML, mỗi thẻ <link>
+có thêm onerror để tạm dùng CDN khi chưa có file; có thể xóa phần onerror đó đi.

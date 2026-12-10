@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evening News | VieTV</title>
+  <!-- Bootstrap chạy offline từ thư mục vendor/. Xem vendor/HUONG-DAN.txt. Khi đã bỏ đủ file vào vendor/ có thể xóa phần onerror -->
+  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet"
+    onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css'">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap"
+    rel="stylesheet">
+  <link href="vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet"
+    onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css'">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-md">
+      <div class="container">
+        <!-- LOGO: thay file assets/images/vietv-logo-01.png (hoặc logo.png rồi sửa src). Chiều cao chỉnh ở css/style.css (--logo-height) -->
+        <a class="navbar-brand" href="index.html"><img class="logo" src="assets/images/vietv-logo-01.png"
+            alt="VieTV"></a>
+        <button class="navbar-toggler navbar-dark" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+          aria-label="Mở menu"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-md-4">
+            <li class="nav-item"><a class="nav-link" href="index.html">HOA KỲ</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html">VIỆT NAM</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html">THẾ GIỚI</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html">MORE</a></li>
+          </ul>
+          
+          <div class="nav-social ms-md-auto">
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener" title="YouTube"><i
+                class="bi bi-youtube"></i></a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener" title="Facebook"><i
+                class="bi bi-facebook"></i></a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener" title="TikTok"><i
+                class="bi bi-tiktok"></i></a>
+            <a href="https://www.google.com/" target="_blank" rel="noopener" title="Google"><i
+                class="bi bi-google"></i></a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="shell">
+    <!-- POSTER TRÁI: đổi link ở href, thay hình bằng cách ghi đè file assets/images/banner-ads-a-01.jpg (hoặc đổi src sang .jpg/.png). Kích thước chỉnh ở css/style.css (--ad-width, --ad-height) -->
+    <a class="ad" href="https://example.com/xem-truoc" target="_blank" rel="noopener">
+      <div class="ad-top"><small>Ads</small><span>Tìm hiểu thêm</span></div>
+      <img src="assets/images/banner-ads-a-01.jpg" alt="Poster quảng cáo trái">
+    </a>
+    <main class="detail-wide">
+      <a class="back-link" href="index.html">← Về trang chủ</a>
+      <!-- Video chính: col-12 (dàn ngang hết khung) -->
+      <article>
+          <div class="player" data-page="video-7.html" data-poster="assets/images/video-7.svg"
+            data-youtube="https://www.youtube.com/watch?v=G3O7wDIjx54" data-title="Evening News 01">
+            <img class="poster" src="assets/images/video-7.svg" alt="Evening News 01">
+            <div class="player-cap"><span class="tag">Evening News</span><h1 class="yt-page-title">Evening News 01</h1></div>
+            <button class="btn-play" aria-label="Phát video">▶</button>
+          </div>
+      </article>
+      
+      <section class="news-box news-opt">
+        <div class="opt-label">OPTION 1</div>
+        <div class="news-head"><h3>Evening News</h3></div>
+        <div class="news-grid v-b">
+          <a class="news" href="video-8.html" data-swap data-page="video-8.html" data-poster="assets/images/video-8.svg" data-youtube="https://www.youtube.com/watch?v=V8-8wXrG3GQ">
+            <span class="news-thumb ov"><img src="assets/images/video-8.svg" alt=""><span class="news-over yt-title">Evening News 02</span></span>
+            <span class="news-meta"><small class="news-cat">Evening News</small><span class="news-go">Xem video <i class="bi bi-arrow-right"></i></span></span>
+          </a>
+          <a class="news" href="video-9.html" data-swap data-page="video-9.html" data-poster="assets/images/video-9.svg" data-youtube="https://www.youtube.com/watch?v=pQHcGa10i6Y">
+            <span class="news-thumb ov"><img src="assets/images/video-9.svg" alt=""><span class="news-over yt-title">Evening News 03</span></span>
+            <span class="news-meta"><small class="news-cat">Evening News</small><span class="news-go">Xem video <i class="bi bi-arrow-right"></i></span></span>
+          </a>
+          <a class="news" href="video-9.html" data-swap data-page="video-9.html" data-poster="assets/images/video-9.svg" data-youtube="https://www.youtube.com/watch?v=OXaYQtq4gLM">
+            <span class="news-thumb ov"><img src="assets/images/video-9.svg" alt=""><span class="news-over yt-title">Evening News 03</span></span>
+            <span class="news-meta"><small class="news-cat">Evening News</small><span class="news-go">Xem video <i class="bi bi-arrow-right"></i></span></span>
+          </a>
+        </div>
+      </section>
+      
+      <section class="news-box news-opt">
+        <div class="opt-label">OPTION 2</div>
+        <div class="news-head"><h3>Evening News</h3></div>
+        <div class="news-grid ">
+          <a class="news" href="video-8.html" data-swap data-page="video-8.html" data-poster="assets/images/video-8.svg" data-youtube="https://www.youtube.com/watch?v=V8-8wXrG3GQ">
+            <span class="news-thumb"><img src="assets/images/video-8.svg" alt=""></span>
+            <span class="news-body"><small class="news-cat">Evening News</small><h4 class="yt-title">Evening News 02</h4><span class="news-go">Xem video <i class="bi bi-arrow-right"></i></span></span>
+          </a>
+          <a class="news" href="video-9.html" data-swap data-page="video-9.html" data-poster="assets/images/video-9.svg" data-youtube="https://www.youtube.com/watch?v=pQHcGa10i6Y">
+            <span class="news-thumb"><img src="assets/images/video-9.svg" alt=""></span>
+            <span class="news-body"><small class="news-cat">Evening News</small><h4 class="yt-title">Evening News 03</h4><span class="news-go">Xem video <i class="bi bi-arrow-right"></i></span></span>
+          </a>
+          <a class="news" href="video-9.html" data-swap data-page="video-9.html" data-poster="assets/images/video-9.svg" data-youtube="https://www.youtube.com/watch?v=OXaYQtq4gLM">
+            <span class="news-thumb"><img src="assets/images/video-9.svg" alt=""></span>
+            <span class="news-body"><small class="news-cat">Evening News</small><h4 class="yt-title">Evening News 03</h4><span class="news-go">Xem video <i class="bi bi-arrow-right"></i></span></span>
+          </a>
+        </div>
+      </section>
+      
+      <section class="news-box news-opt">
+        <div class="opt-label">OPTION 3</div>
+        <div class="news-head"><h3>Evening News</h3></div>
+        <div class="news-grid v-d">
+          <a class="news" href="video-8.html" data-swap data-page="video-8.html" data-poster="assets/images/video-8.svg" data-youtube="https://www.youtube.com/watch?v=V8-8wXrG3GQ">
+            <span class="news-num">01</span>
+            <span class="news-thumb"><img src="assets/images/video-8.svg" alt=""></span>
+            <span class="news-body"><h4 class="yt-title">Evening News 02</h4><small class="news-cat">Evening News</small></span>
+            <span class="news-chev">›</span>
+          </a>
+          <a class="news" href="video-9.html" data-swap data-page="video-9.html" data-poster="assets/images/video-9.svg" data-youtube="https://www.youtube.com/watch?v=pQHcGa10i6Y">
+            <span class="news-num">02</span>
+            <span class="news-thumb"><img src="assets/images/video-9.svg" alt=""></span>
+            <span class="news-body"><h4 class="yt-title">Evening News 03</h4><small class="news-cat">Evening News</small></span>
+            <span class="news-chev">›</span>
+          </a>
+          <a class="news" href="video-9.html" data-swap data-page="video-9.html" data-poster="assets/images/video-9.svg" data-youtube="https://www.youtube.com/watch?v=OXaYQtq4gLM">
+            <span class="news-num">03</span>
+            <span class="news-thumb"><img src="assets/images/video-9.svg" alt=""></span>
+            <span class="news-body"><h4 class="yt-title">Evening News 03</h4><small class="news-cat">Evening News</small></span>
+            <span class="news-chev">›</span>
+          </a>
+        </div>
+      </section>
+    </main>
+    <!-- POSTER PHẢI: thay hình assets/images/banner-ads-b-01.jpg -->
+    <a class="ad" href="#" target="_blank" rel="noopener">
+      <div class="ad-top"><small>Ads</small><span>Tìm hiểu thêm</span></div>
+      <img src="assets/images/banner-ads-b-01.jpg" alt="Poster quảng cáo phải">
+    </a>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container py-5">
+      <div class="row g-4">
+        <div class="col-md-5"><a href="index.html"><img class="logo" src="assets/images/vietv-logo-01.png"
+              alt="VieTV"></a>
+          <p class="mt-2 mb-0" style="max-width:34ch">VIETV Network - Anywhere...Anytime</p>
+          <ul class="contact">
+            <li>
+              <i class="bi bi-telephone-fill ico" title="Hotline"></i><a class="d-inline" href="tel:+1(713) 469-9000">(713) 469-9000</a>
+            </li>
+            <!-- <li>
+              <i class="bi bi-telephone-fill ico" title="Hotline"></i><a class="d-inline" href="tel:+1(713) 341-0525">(713) 341-0525</a>
+            </li> -->
+            <li>
+              <i class="bi bi-envelope-fill ico" title="Email"></i><a class="d-inline"
+                href="mailto:info@vietv.com">info@vietv.com</a>
+            </li>
+            <!-- <li>
+              <i class="bi bi-geo-alt-fill ico" title="Địa chỉ"></i><span>9999 Bellaire Blvd., Ste. 1122 | Houston, TX 77036</span>
+            </li> -->
+          </ul>
+        </div>
+        <div class="col-4 col-md-2">
+          <h5>Direct TV</h5>
+          <a href="index.html">VIETV #2036</a>
+          <a href="index.html">FILM24H #2037</a>
+        </div>
+        <div class="col-4 col-md-2">
+          <h5>Local TV</h5>
+          <a href="index.html">HOUSTON #57.11</a>
+        </div>
+        <div class="col-4 col-md-3">
+          <h5>Cable TV</h5>
+          <a href="index.html">Comcast Xfinity #3131</a>
+          <a href="index.html">LOG ANGELES Spectrum #1519</a>
+          <a href="index.html">NEW YORK Time Warner #1519</a>
+        </div>
+        <div class="col-12 col-md-12">
+          <h5>Theo dõi</h5><!-- Đổi link mạng xã hội ở href -->
+          <div class="social">
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener" title="YouTube"><i
+                class="bi bi-youtube"></i></a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener" title="Facebook"><i
+                class="bi bi-facebook"></i></a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener" title="TikTok"><i
+                class="bi bi-tiktok"></i></a>
+            <a href="https://www.google.com/" target="_blank" rel="noopener" title="Google"><i
+                class="bi bi-google"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="copy">© 2026 VieTV</div>
+  </footer>
+
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
