@@ -11,23 +11,28 @@
         font-family: Arial-BoldMT, Arial;
         font-size: 56px;
         font-weight: 700;
-        isolation: isolate;
       }
 
       .st1, .st2 {
+        isolation: isolate;
+      }
+
+      .st1, .st3 {
         fill: #fff;
       }
 
-      .st2 {
+      .st3 {
         fill-opacity: .1;
       }
     </style>
-    <linearGradient id="linear-gradient" x1="239.62" y1="225.38" x2="240.62" y2="224.38" gradientTransform="translate(-153360 81135) scale(640 -360)" gradientUnits="userSpaceOnUse">
+    <linearGradient id="linear-gradient" x1="479.24" y1="-.76" x2="480.24" y2=".24" gradientTransform="translate(-306720 270) scale(640 360)" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#0b2a5b"/>
       <stop offset="1" stop-color="#2f86ff"/>
     </linearGradient>
   </defs>
   <rect class="st0" width="640" height="360"/>
-  <circle class="st2" cx="520" cy="90" r="90"/>
-  <text class="st1" transform="translate(40 200)"><tspan x="0" y="0">Show 5</tspan></text>
+  <circle class="st3" cx="520" cy="90" r="90"/>
+  <g class="st2">
+    <text class="st1" transform="translate(140 200)"><tspan x="0" y="0">Show 5</tspan></text>
+  </g>
 </svg>

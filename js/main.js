@@ -99,20 +99,6 @@ document.querySelectorAll("div.player").forEach(pl=>{
 })();
 
 
-/* Khung 16:9: trang có <body class="frame-page"> được đặt trong khung 1600x900 và co giãn vừa cửa sổ
-   (không cần cuộn). Màn hình hẹp (< 992px) thì hiển thị bình thường. */
-(function(){
-  if(!document.body.classList.contains("frame-page"))return;
-  const W=1600,H=900,st=document.querySelector(".stage"),fr=document.querySelector(".frame");
-  function fit(){
-    const on=innerWidth>=992;
-    document.documentElement.classList.toggle("frame-on",on);
-    if(on){const s=Math.min(innerWidth/W,innerHeight/H);fr.style.transform=`scale(${s})`;st.style.width=W*s+"px";st.style.height=H*s+"px";}
-    else{fr.style.transform="";st.style.width="";st.style.height="";}
-  }
-  fit();addEventListener("resize",fit);
-})();
-
 /* Slider 6 Shows: hiện 3, tự trượt mỗi 4 giây, chạy chậm dần đều (easing ở css .show-track), lặp vô hạn */
 (function(){
   const sl=document.querySelector(".show-slider");
