@@ -850,3 +850,10 @@ a.player:hover .btn-play {
 
 .site-footer.compact .row{gap:12px}
 @media(max-width:991px){.site-footer.compact .row{gap:20px 40px}}
+
+
+/* Footer: LOGO riêng bên trái; DirecTV / Local TV / Cable TV nhích sang phải, cách đều nhau, Cable TV sát mép phải */
+.site-footer.compact .row{justify-content:space-between;gap:12px}
+.site-footer.compact .foot-links{display:flex;align-items:flex-start;flex:0 1 auto;gap:clamp(14px,calc((var(--wi,1296px) - 740px) * .12 + 14px),80px)}
+.site-footer.compact .foot-links .foot-col{flex:0 0 auto;width:max-content}
+@media(max-width:991px){.site-footer.compact .foot-links{flex-wrap:wrap;gap:20px 36px}}
