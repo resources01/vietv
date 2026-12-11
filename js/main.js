@@ -128,3 +128,24 @@ document.querySelectorAll("div.player").forEach(pl=>{
   addEventListener("resize",()=>go(idx,false));
   auto();
 })();
+
+
+/* Poster quảng cáo dạng slide: tự chuyển mỗi 3 giây, lặp vô hạn, rê chuột vào thì tạm dừng */
+(function(){
+  document.querySelectorAll(".ad-slider").forEach(sl=>{
+    const tr=sl.querySelector(".ad-track"),n=tr.children.length;
+    if(n<2)return;
+    tr.appendChild(tr.children[0].cloneNode(true));
+    let i=0,busy=false,timer;
+    const go=(k,anim)=>{tr.classList.toggle("no-anim",!anim);tr.style.transform=`translateX(${-k*100}%)`;};
+    const next=()=>{
+      if(busy)return;
+      busy=true;i++;go(i,true);
+      setTimeout(()=>{if(i>=n){i=0;go(0,false);}busy=false;},900);
+    };
+    const auto=()=>{clearInterval(timer);timer=setInterval(next,3000);};
+    sl.addEventListener("mouseenter",()=>clearInterval(timer));
+    sl.addEventListener("mouseleave",auto);
+    auto();
+  });
+})();
