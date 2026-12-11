@@ -737,15 +737,23 @@ a.player:hover .btn-play {
    - Trang chủ (body.fit-home): khối nội dung giữ tỉ lệ cố định và căn giữa, 2 poster 2 bên cao bằng nhau.
    - Chỉ bật khi cửa sổ >= 992px rộng và >= 600px cao; nhỏ hơn thì trang cuộn bình thường.
    ===================================================================== */
-:root{--fit-container:1320px;--fit-gap:24px;--fit-ratio:1.5;--ad-ratio:.25}
+:root{--fit-container:1320px;--fit-gap:24px;--fit-ratio:1.66;--ad-ratio:.25}
 @media(min-width:992px) and (min-height:600px){
+  /* Trang chủ: container tự THU HẸP theo chiều cao cửa sổ để mọi khối giữ đúng tỉ lệ 16:9 (không bị méo/cắt);
+     navbar, nội dung, footer dùng chung độ rộng này nên mép trái/phải luôn thẳng hàng */
+  body.fit-home{
+    --wi-max:calc(min(100vw,1320px) - 24px);
+    --wi-h:calc(var(--avail-h) * (var(--fit-ratio) + var(--ad-ratio)) + var(--fit-gap));
+    --wi:min(var(--wi-max),var(--wi-h));
+    --fit-container:calc(var(--wi) + 24px);
+    --main-w:calc((var(--wi) - var(--fit-gap)) / (1 + var(--ad-ratio) / var(--fit-ratio)));
+    --main-h:calc(var(--main-w) / var(--fit-ratio));
+    --top-h:calc((var(--main-w) - 16px) * .375)}
   body.fit-page{
     --hdr:60px;
     --pad-y:clamp(12px,2.6vh,30px);
     --footer-h:clamp(134px,16vh,160px);
     --avail-h:calc(100vh - var(--hdr) - var(--footer-h) - 2 * var(--pad-y));
-    --main-w:calc((min(100vw,var(--fit-container)) - 24px - var(--fit-gap)) / (1 + var(--ad-ratio) / var(--fit-ratio)));
-    --main-w2:min(var(--main-w),calc(var(--avail-h) * var(--fit-ratio)));
     height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
   /* header */
   .fit-page .site-header{flex:none;height:var(--hdr)}
@@ -768,12 +776,13 @@ a.player:hover .btn-play {
   .fit-page .site-footer .copy{flex:none;padding:clamp(4px,1vh,8px) 0}
 
   /* ---- Trang chủ: khối nội dung tỉ lệ cố định, căn giữa (thoáng như trang Opt 1) ---- */
-  .fit-home .shell main{flex:1;min-width:0;width:auto;height:100%}
-  .fit-home .ad{height:100%;width:calc(var(--avail-h) * var(--ad-ratio));align-self:stretch}
-  .fit-page .home-main{display:grid;grid-template-rows:minmax(0,1.62fr) minmax(0,1fr);row-gap:clamp(10px,2.2vh,20px);height:100%}
-  .fit-page .top-row{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(10px,1.2vw,16px);height:100%;min-height:0}
+  .fit-home .shell{align-items:center;justify-content:center}
+  .fit-home .shell main{flex:none;width:var(--main-w);height:var(--main-h)}
+  .fit-home .ad{height:var(--main-h);width:calc(var(--main-h) * var(--ad-ratio));align-self:center}
+  .fit-page .home-main{display:grid;grid-template-rows:var(--top-h) minmax(0,1fr);row-gap:20px;height:100%}
+  .fit-page .top-row{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;height:var(--top-h);min-height:0}
   .fit-page .top-row .player{aspect-ratio:auto;height:100%}
-  .fit-page .top-banners{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,1.2vw,16px);min-height:0}
+  .fit-page .top-banners{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:16px;min-height:0}
   .fit-page .top-banners .banner{aspect-ratio:auto;height:100%}
   .fit-page .top-row .player-cap h1{font-size:clamp(16px,2.4vh,22px)}
   .fit-page .show-slider{display:flex;flex-direction:column;height:100%;min-height:0}
@@ -834,12 +843,10 @@ a.player:hover .btn-play {
 .site-footer.compact .foot-direct{min-width:0;width:max-content;max-width:100%}
 .site-footer.compact .chan{gap:10px}
 
+/* Footer 4 khối: LOGO | DirecTV | Local TV | Cable TV - khoảng cách giữa các khối bằng nhau, khối đầu sát mép trái, khối cuối sát mép phải container */
+.site-footer.compact .row{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:24px;align-items:flex-start}
+.site-footer.compact .row>*{flex:0 1 auto;width:auto;min-width:0}
+@media(max-width:991px){.site-footer.compact .row{flex-wrap:wrap;justify-content:flex-start;gap:20px 40px}}
 
-@media (min-width: 1024px) {
-    .ml50 {
-        margin-left: 50px !important;
-    }
-    .ml90 {
-        margin-left: 90px !important;
-    }
-}
+.site-footer.compact .row{gap:12px}
+@media(max-width:991px){.site-footer.compact .row{gap:20px 40px}}
