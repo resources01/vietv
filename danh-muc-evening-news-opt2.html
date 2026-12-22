@@ -46,11 +46,6 @@
   </header>
 
   <div class="shell">
-    <!-- POSTER TRÁI: đổi link ở href, thay hình bằng cách ghi đè file assets/images/banner-ads-a-01.jpg (hoặc đổi src sang .jpg/.png). Kích thước chỉnh ở css/style.css (--ad-width, --ad-height) -->
-    <a class="ad" href="https://example.com/xem-truoc" target="_blank" rel="noopener">
-      <div class="ad-top"><small>Ads</small><span>Tìm hiểu thêm</span></div>
-      <img src="assets/images/banner-ads-a-01.jpg" alt="Poster quảng cáo trái">
-    </a>
     <main class="detail-wide">
       <a class="back-link" href="index.html">← Về trang chủ</a>
       <!-- Video chính: col-12 (dàn ngang hết khung) -->
@@ -146,11 +141,19 @@
         </div>
       </section>
     </main>
-    <!-- POSTER PHẢI: thay hình assets/images/banner-ads-b-01.jpg -->
-    <a class="ad" href="#" target="_blank" rel="noopener">
-      <div class="ad-top"><small>Ads</small><span>Tìm hiểu thêm</span></div>
-      <img src="assets/images/banner-ads-b-01.jpg" alt="Poster quảng cáo phải">
-    </a>
+    <!-- POSTER QUẢNG CÁO PHẢI (slide, tự chuyển mỗi 3 giây). Thêm slide: copy 1 thẻ <a class="ad-slide"> ... </a>. Đổi hình ở src, đổi link ở href -->
+    <div class="ad ad-slider">
+      <div class="ad-track">
+        <a class="ad-slide" href="#" target="_blank" rel="noopener">
+          <div class="ad-top"><small>Ads</small><span>Tìm hiểu thêm</span></div>
+          <img src="assets/images/banner-ads-b-01.jpg" alt="Poster quảng cáo 1">
+        </a>
+        <a class="ad-slide" href="https://example.com/xem-truoc" target="_blank" rel="noopener">
+          <div class="ad-top"><small>Ads</small><span>Tìm hiểu thêm</span></div>
+          <img src="assets/images/banner-ads-a-01.jpg" alt="Poster quảng cáo 2">
+        </a>
+      </div>
+    </div>
   </div>
 
   <footer class="site-footer compact">

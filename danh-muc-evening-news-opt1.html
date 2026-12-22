@@ -46,16 +46,11 @@
   </header>
 
   <div class="shell">
-    <!-- POSTER TRÁI: đổi link ở href, thay hình bằng cách ghi đè file assets/images/banner-ads-a-01.jpg (hoặc đổi src sang .jpg/.png). Kích thước chỉnh ở css/style.css (--ad-width, --ad-height) -->
-    <a class="ad" href="https://example.com/xem-truoc" target="_blank" rel="noopener">
-      <div class="ad-top"><small>Ads</small><span>Tìm hiểu thêm</span></div>
-      <img src="assets/images/banner-ads-a-01.jpg" alt="Poster quảng cáo trái">
-    </a>
     <main class="detail-wide">
       <a class="back-link" href="index.html">← Về trang chủ</a>
       <!-- Video chính: col-12 (dàn ngang hết khung) -->
       <article>
-          <div class="player" data-page="video-7.html" data-poster="assets/images/video-7.svg"
+          <div class="player" data-cat="Evening News" data-page="video-7.html" data-poster="assets/images/video-7.svg"
             data-youtube="https://www.youtube.com/watch?v=G3O7wDIjx54" data-title="Evening News 01">
             <img class="poster" src="assets/images/video-7.svg" alt="Evening News 01">
             <div class="player-cap"><span class="tag">Evening News</span><h1 class="yt-page-title">Evening News 01</h1></div>
@@ -63,74 +58,71 @@
           </div>
       </article>
       
-      <section class="news-box news-opt">
-        <div class="opt-label">OPTION 1</div>
+      <section class="news-box news-opt" data-section="evening-news">
         <div class="news-head"><h3>Evening News</h3></div>
         <div class="news-grid v-b">
-          <a class="news" href="video-8.html" data-swap data-page="video-8.html" data-poster="assets/images/video-8.svg" data-youtube="https://www.youtube.com/watch?v=V8-8wXrG3GQ">
+          <a class="news" data-cat="Evening News" href="video-8.html" data-swap data-page="video-8.html" data-poster="assets/images/video-8.svg" data-youtube="https://www.youtube.com/watch?v=V8-8wXrG3GQ">
             <span class="news-thumb ov"><img src="assets/images/video-8.svg" alt=""><span class="news-over yt-title">Evening News 02</span></span>
             <span class="news-meta"><small class="news-cat">Evening News</small><span class="news-go">Xem video <i class="bi bi-arrow-right"></i></span></span>
           </a>
-          <a class="news" href="video-9.html" data-swap data-page="video-9.html" data-poster="assets/images/video-9.svg" data-youtube="https://www.youtube.com/watch?v=pQHcGa10i6Y">
+          <a class="news" data-cat="Evening News" href="video-9.html" data-swap data-page="video-9.html" data-poster="assets/images/video-9.svg" data-youtube="https://www.youtube.com/watch?v=pQHcGa10i6Y">
             <span class="news-thumb ov"><img src="assets/images/video-9.svg" alt=""><span class="news-over yt-title">Evening News 03</span></span>
             <span class="news-meta"><small class="news-cat">Evening News</small><span class="news-go">Xem video <i class="bi bi-arrow-right"></i></span></span>
           </a>
-          <a class="news" href="video-9.html" data-swap data-page="video-9.html" data-poster="assets/images/video-9.svg" data-youtube="https://www.youtube.com/watch?v=OXaYQtq4gLM">
+          <a class="news" data-cat="Evening News" href="video-9.html" data-swap data-page="video-9.html" data-poster="assets/images/video-9.svg" data-youtube="https://www.youtube.com/watch?v=OXaYQtq4gLM">
             <span class="news-thumb ov"><img src="assets/images/video-9.svg" alt=""><span class="news-over yt-title">Evening News 03</span></span>
             <span class="news-meta"><small class="news-cat">Evening News</small><span class="news-go">Xem video <i class="bi bi-arrow-right"></i></span></span>
           </a>
         </div>
       </section>
-      
-      <section class="news-box news-opt">
-        <div class="opt-label">OPTION 2</div>
-        <div class="news-head"><h3>Evening News</h3></div>
-        <div class="news-grid ">
-          <a class="news" href="video-8.html" data-swap data-page="video-8.html" data-poster="assets/images/video-8.svg" data-youtube="https://www.youtube.com/watch?v=V8-8wXrG3GQ">
-            <span class="news-thumb"><img src="assets/images/video-8.svg" alt=""></span>
-            <span class="news-body"><small class="news-cat">Evening News</small><h4 class="yt-title">Evening News 02</h4><span class="news-go">Xem video <i class="bi bi-arrow-right"></i></span></span>
+      <section class="news-box news-opt" data-section="chào-bình-minh">
+        <div class="news-head"><h3>Chào Bình Minh</h3></div>
+        <div class="news-grid v-b">
+          <a class="news" data-cat="Chào Bình Minh" href="chao-binh-minh.html" data-swap data-page="chao-binh-minh.html" data-poster="assets/images/video-1.svg" data-youtube="https://www.youtube.com/watch?v=G3O7wDIjx54">
+            <span class="news-thumb ov"><img src="assets/images/video-1.svg" alt=""><span class="news-over yt-title">Chào Bình Minh 01</span></span>
+            <span class="news-meta"><small class="news-cat">Chào Bình Minh</small><span class="news-go">Xem video <i class="bi bi-arrow-right"></i></span></span>
           </a>
-          <a class="news" href="video-9.html" data-swap data-page="video-9.html" data-poster="assets/images/video-9.svg" data-youtube="https://www.youtube.com/watch?v=pQHcGa10i6Y">
-            <span class="news-thumb"><img src="assets/images/video-9.svg" alt=""></span>
-            <span class="news-body"><small class="news-cat">Evening News</small><h4 class="yt-title">Evening News 03</h4><span class="news-go">Xem video <i class="bi bi-arrow-right"></i></span></span>
+          <a class="news" data-cat="Chào Bình Minh" href="video-2.html" data-swap data-page="video-2.html" data-poster="assets/images/video-2.svg" data-youtube="https://www.youtube.com/watch?v=V8-8wXrG3GQ">
+            <span class="news-thumb ov"><img src="assets/images/video-2.svg" alt=""><span class="news-over yt-title">Chào Bình Minh 02</span></span>
+            <span class="news-meta"><small class="news-cat">Chào Bình Minh</small><span class="news-go">Xem video <i class="bi bi-arrow-right"></i></span></span>
           </a>
-          <a class="news" href="video-9.html" data-swap data-page="video-9.html" data-poster="assets/images/video-9.svg" data-youtube="https://www.youtube.com/watch?v=OXaYQtq4gLM">
-            <span class="news-thumb"><img src="assets/images/video-9.svg" alt=""></span>
-            <span class="news-body"><small class="news-cat">Evening News</small><h4 class="yt-title">Evening News 03</h4><span class="news-go">Xem video <i class="bi bi-arrow-right"></i></span></span>
+          <a class="news" data-cat="Chào Bình Minh" href="video-3.html" data-swap data-page="video-3.html" data-poster="assets/images/video-3.svg" data-youtube="https://www.youtube.com/watch?v=OXaYQtq4gLM">
+            <span class="news-thumb ov"><img src="assets/images/video-3.svg" alt=""><span class="news-over yt-title">Chào Bình Minh 03</span></span>
+            <span class="news-meta"><small class="news-cat">Chào Bình Minh</small><span class="news-go">Xem video <i class="bi bi-arrow-right"></i></span></span>
           </a>
         </div>
       </section>
-      
-      <section class="news-box news-opt">
-        <div class="opt-label">OPTION 3</div>
-        <div class="news-head"><h3>Evening News</h3></div>
-        <div class="news-grid v-d">
-          <a class="news" href="video-8.html" data-swap data-page="video-8.html" data-poster="assets/images/video-8.svg" data-youtube="https://www.youtube.com/watch?v=V8-8wXrG3GQ">
-            <span class="news-num">01</span>
-            <span class="news-thumb"><img src="assets/images/video-8.svg" alt=""></span>
-            <span class="news-body"><h4 class="yt-title">Evening News 02</h4><small class="news-cat">Evening News</small></span>
-            <span class="news-chev">›</span>
+      <section class="news-box news-opt" data-section="top-news">
+        <div class="news-head"><h3>Top News</h3></div>
+        <div class="news-grid v-b">
+          <a class="news" data-cat="Top News" href="video-4.html" data-swap data-page="video-4.html" data-poster="assets/images/video-4.svg" data-youtube="https://www.youtube.com/watch?v=P4G1LU01Z2k">
+            <span class="news-thumb ov"><img src="assets/images/video-4.svg" alt=""><span class="news-over yt-title">Top News 01</span></span>
+            <span class="news-meta"><small class="news-cat">Top News</small><span class="news-go">Xem video <i class="bi bi-arrow-right"></i></span></span>
           </a>
-          <a class="news" href="video-9.html" data-swap data-page="video-9.html" data-poster="assets/images/video-9.svg" data-youtube="https://www.youtube.com/watch?v=pQHcGa10i6Y">
-            <span class="news-num">02</span>
-            <span class="news-thumb"><img src="assets/images/video-9.svg" alt=""></span>
-            <span class="news-body"><h4 class="yt-title">Evening News 03</h4><small class="news-cat">Evening News</small></span>
-            <span class="news-chev">›</span>
+          <a class="news" data-cat="Top News" href="video-5.html" data-swap data-page="video-5.html" data-poster="assets/images/video-5.svg" data-youtube="https://www.youtube.com/watch?v=lByXI_CVSXw">
+            <span class="news-thumb ov"><img src="assets/images/video-5.svg" alt=""><span class="news-over yt-title">Top News 02</span></span>
+            <span class="news-meta"><small class="news-cat">Top News</small><span class="news-go">Xem video <i class="bi bi-arrow-right"></i></span></span>
           </a>
-          <a class="news" href="video-9.html" data-swap data-page="video-9.html" data-poster="assets/images/video-9.svg" data-youtube="https://www.youtube.com/watch?v=OXaYQtq4gLM">
-            <span class="news-num">03</span>
-            <span class="news-thumb"><img src="assets/images/video-9.svg" alt=""></span>
-            <span class="news-body"><h4 class="yt-title">Evening News 03</h4><small class="news-cat">Evening News</small></span>
-            <span class="news-chev">›</span>
+          <a class="news" data-cat="Top News" href="video-6.html" data-swap data-page="video-6.html" data-poster="assets/images/video-6.svg" data-youtube="https://www.youtube.com/watch?v=vdg_Dmo7Duw">
+            <span class="news-thumb ov"><img src="assets/images/video-6.svg" alt=""><span class="news-over yt-title">Top News 03</span></span>
+            <span class="news-meta"><small class="news-cat">Top News</small><span class="news-go">Xem video <i class="bi bi-arrow-right"></i></span></span>
           </a>
         </div>
       </section>
     </main>
-    <!-- POSTER PHẢI: thay hình assets/images/banner-ads-b-01.jpg -->
-    <a class="ad" href="#" target="_blank" rel="noopener">
-      <div class="ad-top"><small>Ads</small><span>Tìm hiểu thêm</span></div>
-      <img src="assets/images/banner-ads-b-01.jpg" alt="Poster quảng cáo phải">
-    </a>
+    <!-- POSTER QUẢNG CÁO PHẢI (slide, tự chuyển mỗi 3 giây). Thêm slide: copy 1 thẻ <a class="ad-slide"> ... </a>. Đổi hình ở src, đổi link ở href -->
+    <div class="ad ad-slider">
+      <div class="ad-track">
+        <a class="ad-slide" href="#" target="_blank" rel="noopener">
+          <div class="ad-top"><small>Ads</small><span>Tìm hiểu thêm</span></div>
+          <img src="assets/images/banner-ads-b-01.jpg" alt="Poster quảng cáo 1">
+        </a>
+        <a class="ad-slide" href="https://example.com/xem-truoc" target="_blank" rel="noopener">
+          <div class="ad-top"><small>Ads</small><span>Tìm hiểu thêm</span></div>
+          <img src="assets/images/banner-ads-a-01.jpg" alt="Poster quảng cáo 2">
+        </a>
+      </div>
+    </div>
   </div>
 
   <footer class="site-footer compact">

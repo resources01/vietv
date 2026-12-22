@@ -677,7 +677,7 @@ a.player:hover .btn-play {
 
 /* ===== Các OPTION khối Evening News (chọn 1, xóa các option còn lại) ===== */
 .opt-label{display:inline-block;margin-bottom:10px;background:#fff4d6;color:#8a5a00;border:1px dashed #e0a800;font-weight:700;font-size:12px;padding:3px 10px;border-radius:6px}
-.news-opt+.news-opt{margin-top:26px;padding-top:20px;border-top:2px dashed var(--line)}
+.news-opt+.news-opt{margin-top:30px}
 .news-meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
 .news-over{position:absolute;z-index:2;left:14px;right:14px;bottom:12px;color:#fff;font-weight:700;font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 .news-thumb.ov::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(5,20,50,.85))}

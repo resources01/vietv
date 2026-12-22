@@ -71,21 +71,22 @@ document.querySelectorAll("div.player").forEach(pl=>{
   const pl=document.querySelector("article div.player[data-page]");
   if(!pl)return;
   let h1=document.querySelector(".yt-page-title");const body=document.getElementById("hl-body");
-  const cat=(pl.querySelector(".tag")||{}).textContent||"";
+  const tagCat=(pl.querySelector(".tag")||{}).textContent||"";
+  pl.dataset.cat=pl.dataset.cat||tagCat;
   document.querySelectorAll(".news[data-swap]").forEach(item=>{
     item.addEventListener("click",e=>{
       e.preventDefault();
       const t=item.querySelector(".yt-title");
-      const next={page:item.dataset.page,yt:item.dataset.youtube,poster:item.dataset.poster,title:t.textContent};
-      const cur={page:pl.dataset.page,yt:pl.dataset.youtube,poster:pl.dataset.poster,title:h1.textContent};
+      const next={page:item.dataset.page,yt:item.dataset.youtube,poster:item.dataset.poster,title:t.textContent,cat:item.dataset.cat||pl.dataset.cat};
+      const cur={page:pl.dataset.page,yt:pl.dataset.youtube,poster:pl.dataset.poster,title:h1.textContent,cat:pl.dataset.cat};
       /* video đang xem xuống dòng bên phải */
-      item.href=cur.page;item.dataset.page=cur.page;item.dataset.youtube=cur.yt;item.dataset.poster=cur.poster;t.textContent=cur.title;
+      item.href=cur.page;item.dataset.cat=cur.cat;const ic=item.querySelector(".news-cat");if(ic)ic.textContent=cur.cat;item.dataset.page=cur.page;item.dataset.youtube=cur.yt;item.dataset.poster=cur.poster;t.textContent=cur.title;
       const nim=item.querySelector("img");
       if(nim){nim.src=cur.poster;const nid=youtubeId(cur.yt);if(nid)ytThumb(nid,nim);}
       /* video được chọn lên khung chính */
       pl.className="player";
-      pl.dataset.page=next.page;pl.dataset.youtube=next.yt;pl.dataset.poster=next.poster;pl.dataset.title=next.title;
-      pl.innerHTML=`<img class="poster" src="${next.poster}" alt="${next.title}">${cat?`<div class="player-cap"><span class="tag">${cat}</span><h1 class="yt-page-title"></h1></div>`:""}<button class="btn-play" aria-label="Phát video">▶</button>`;
+      pl.dataset.cat=next.cat;pl.dataset.page=next.page;pl.dataset.youtube=next.yt;pl.dataset.poster=next.poster;pl.dataset.title=next.title;
+      pl.innerHTML=`<img class="poster" src="${next.poster}" alt="${next.title}">${next.cat?`<div class="player-cap"><span class="tag">${next.cat}</span><h1 class="yt-page-title"></h1></div>`:""}<button class="btn-play" aria-label="Phát video">▶</button>`;
       h1=pl.querySelector(".yt-page-title")||h1;
       const id=youtubeId(next.yt);
       if(id)ytThumb(id,pl.querySelector("img"));
