@@ -857,3 +857,15 @@ a.player:hover .btn-play {
 .site-footer.compact .foot-links{display:flex;align-items:flex-start;flex:0 1 auto;gap:clamp(14px,calc((var(--wi,1296px) - 740px) * .12 + 14px),80px)}
 .site-footer.compact .foot-links .foot-col{flex:0 0 auto;width:max-content}
 @media(max-width:991px){.site-footer.compact .foot-links{flex-wrap:wrap;gap:20px 36px}}
+
+
+/* ===== Banner quảng cáo MOBILE / TABLET (dưới 1200px): ảnh ngang 4:1, slide 3 giây =====
+   Từ 1200px trở lên dùng banner dọc bên phải (.ad); dưới 1200px .ad bị ẩn và .ad-m hiện ra. */
+.ad-m{display:none;position:relative;width:100%;aspect-ratio:4/1;overflow:hidden;border-radius:10px;background:var(--navy,#0b2a5b);margin:4px 0}
+.ad-m .ad-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ad-m .ad-top{padding:8px 10px}
+.ad-m .ad-top small{font-size:10px}
+.ad-m .ad-top span{align-self:flex-end;background:#fff;color:var(--blue,#1560e8);font-weight:700;font-size:11px;border-radius:6px;padding:4px 9px}
+@media(max-width:1199px){.ad-m{display:block}}
+/* trang chủ chế độ vừa 1 màn hình (>=992px, cao >=600px) vẫn dùng banner dọc */
+@media(min-width:992px) and (min-height:600px){.fit-page .ad-m{display:none}}

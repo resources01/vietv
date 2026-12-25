@@ -31,13 +31,18 @@
 
 <div class="shell">
     <main>
-<a class="d-inline-block mb-3 fw-semibold" style="color:var(--blue)" href="index.html">← Về trang chủ</a>
 <div class="detail-grid">
   <article>
     <!-- ĐẶT LINK YOUTUBE của video này vào data-youtube="" (dán link đầy đủ, ví dụ https://www.youtube.com/watch?v=abc123XYZ_0) -->
     <div class="player" data-youtube="https://www.youtube.com/watch?v=OXaYQtq4gLM" data-title="Evening News 03">
     <img class="poster" src="assets/images/video-9.svg" alt="Evening News 03">
     <button class="btn-play" aria-label="Phát video">▶</button></div>
+<!-- BANNER QUẢNG CÁO MOBILE/TABLET (dưới 1200px): ảnh NGANG tỉ lệ 4:1 (khuyên dùng 1200x300px), tự chuyển mỗi 3 giây. Đổi hình ở src, đổi link ở href. Thêm slide: copy 1 thẻ <a class="ad-slide"> -->
+<div class="ad-m ad-slider"><div class="ad-track">
+  <a class="ad-slide" href="#" target="_blank" rel="noopener"><div class="ad-top"><small>Ads</small><span>Tìm hiểu thêm</span></div><img src="assets/images/banner-ads-b-mobile.jpg" alt="Quảng cáo 1"></a>
+  <a class="ad-slide" href="https://example.com/xem-truoc" target="_blank" rel="noopener"><div class="ad-top"><small>Ads</small><span>Tìm hiểu thêm</span></div><img src="assets/images/banner-ads-a-mobile.jpg" alt="Quảng cáo 2"></a>
+</div></div>
+
     <h2 class="section-title mt-4">Evening News</h2>
     <h1 class="yt-page-title">Evening News 03</h1>
     <div class="highlight">

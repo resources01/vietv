@@ -150,3 +150,21 @@ document.querySelectorAll("div.player").forEach(pl=>{
     auto();
   });
 })();
+
+
+/* Trang Detail: banner quảng cáo bên phải cao bằng khung video chính (ngang hàng trên - dưới khi vừa vào trang) */
+(function(){
+  if(document.body.classList.contains("fit-page"))return;
+  const ad=document.querySelector(".shell > .ad");
+  const pl=document.querySelector(".shell main .player");
+  if(!ad||!pl)return;
+  const sync=()=>{
+    if(getComputedStyle(ad).display==="none")return;
+    ad.style.height="";ad.style.marginTop="";
+    const a=ad.getBoundingClientRect(),p=pl.getBoundingClientRect();
+    if(p.height>0){ad.style.alignSelf="flex-start";ad.style.marginTop=Math.max(0,p.top-a.top)+"px";ad.style.height=p.height+"px";}
+  };
+  addEventListener("load",sync);addEventListener("resize",sync);
+  if(window.ResizeObserver)new ResizeObserver(sync).observe(pl);
+  sync();
+})();
