@@ -1,4 +1,4 @@
-/* Lấy mã video từ link YouTube (watch?v=, youtu.be/, embed/, shorts/) hoặc mã 11 ký tự */
+
 function youtubeId(v){
   v=(v||"").trim();
   if(!v)return "";
@@ -6,8 +6,6 @@ function youtubeId(v){
   return m?m[1]:(/^[\w-]{11}$/.test(v)?v:"");
 }
 
-/* Gắn thumbnail YouTube vào thẻ <img>. Thử ảnh lớn trước, không có thì dùng ảnh nhỏ hơn,
-   cuối cùng không được thì giữ lại hình cũ trong HTML */
 function ytThumb(id,img){
   const fallback=img.getAttribute("src");
   const sizes=["maxresdefault","hqdefault"];
@@ -20,7 +18,6 @@ function ytThumb(id,img){
   img.src=`https://img.youtube.com/vi/${id}/${sizes[0]}.jpg`;
 }
 
-/* Lấy tiêu đề video YouTube (oEmbed, không cần API key). Cần internet. */
 const _ytTitles={};
 function ytTitle(id){
   if(_ytTitles[id])return _ytTitles[id];
@@ -34,9 +31,6 @@ function ytTitle(id){
   })();
 }
 
-/* Mọi thẻ có data-youtube (khung video .player, thumbnail .thumb, mục .rank, .news) tự lấy
-   thumbnail + tiêu đề từ YouTube. Ngày và danh mục (.meta) giữ nguyên như trong HTML.
-   Tiêu đề được thay vào phần tử .thumb-title, .yt-title hoặc .player-cap h1 nằm trong thẻ đó. */
 document.querySelectorAll("[data-youtube]").forEach(el=>{
   const id=youtubeId(el.dataset.youtube);
   if(!id)return;
@@ -47,13 +41,11 @@ document.querySelectorAll("[data-youtube]").forEach(el=>{
     el.querySelectorAll(".thumb-title,.yt-title,.player-cap h1").forEach(n=>n.textContent=t);
     if(img)img.alt=t;
     el.dataset.title=t;
-    /* Trang Detail: cập nhật tiêu đề lớn và tiêu đề tab theo YouTube */
+
     if(el.matches("div.player")){document.querySelectorAll(".yt-page-title").forEach(n=>n.textContent=t);document.title=t+" | VieTV";}
   });
 });
 
-/* Nút phát video: chỉ áp dụng cho khung dạng <div> (trang Detail / trang danh mục).
-   Dùng ủy quyền sự kiện để nút vẫn chạy sau khi khung video được đổi sang video khác. */
 document.querySelectorAll("div.player").forEach(pl=>{
   pl.addEventListener("click",e=>{
     if(!e.target.closest(".btn-play"))return;
@@ -65,8 +57,6 @@ document.querySelectorAll("div.player").forEach(pl=>{
   });
 });
 
-/* Trang danh mục: bấm tiêu đề bên phải -> video đó nhảy lên khung video chính (bấm ▶ để phát).
-   Video đang ở khung chính xuống thế chỗ dòng vừa bấm, nên không video nào bị mất. */
 (function(){
   const pl=document.querySelector("article div.player[data-page]");
   if(!pl)return;
@@ -79,11 +69,11 @@ document.querySelectorAll("div.player").forEach(pl=>{
       const t=item.querySelector(".yt-title");
       const next={page:item.dataset.page,yt:item.dataset.youtube,poster:item.dataset.poster,title:t.textContent,cat:item.dataset.cat||pl.dataset.cat};
       const cur={page:pl.dataset.page,yt:pl.dataset.youtube,poster:pl.dataset.poster,title:h1.textContent,cat:pl.dataset.cat};
-      /* video đang xem xuống dòng bên phải */
+
       item.href=cur.page;item.dataset.cat=cur.cat;const ic=item.querySelector(".news-cat");if(ic)ic.textContent=cur.cat;item.dataset.page=cur.page;item.dataset.youtube=cur.yt;item.dataset.poster=cur.poster;t.textContent=cur.title;
       const nim=item.querySelector("img");
       if(nim){nim.src=cur.poster;const nid=youtubeId(cur.yt);if(nid)ytThumb(nid,nim);}
-      /* video được chọn lên khung chính */
+
       pl.className="player";
       pl.dataset.cat=next.cat;pl.dataset.page=next.page;pl.dataset.youtube=next.yt;pl.dataset.poster=next.poster;pl.dataset.title=next.title;
       pl.innerHTML=`<img class="poster" src="${next.poster}" alt="${next.title}">${next.cat?`<div class="player-cap"><span class="tag">${next.cat}</span><h1 class="yt-page-title"></h1></div>`:""}<button class="btn-play" aria-label="Phát video">▶</button>`;
@@ -99,8 +89,6 @@ document.querySelectorAll("div.player").forEach(pl=>{
   });
 })();
 
-
-/* Slider 6 Shows: hiện 3, tự trượt mỗi 4 giây, chạy chậm dần đều (easing ở css .show-track), lặp vô hạn */
 (function(){
   const sl=document.querySelector(".show-slider");
   if(!sl)return;
@@ -130,8 +118,6 @@ document.querySelectorAll("div.player").forEach(pl=>{
   auto();
 })();
 
-
-/* Poster quảng cáo dạng slide: tự chuyển mỗi 3 giây, lặp vô hạn, rê chuột vào thì tạm dừng */
 (function(){
   document.querySelectorAll(".ad-slider").forEach(sl=>{
     const tr=sl.querySelector(".ad-track"),n=tr.children.length;
@@ -151,8 +137,6 @@ document.querySelectorAll("div.player").forEach(pl=>{
   });
 })();
 
-
-/* Trang Detail: banner quảng cáo bên phải cao bằng khung video chính (ngang hàng trên - dưới khi vừa vào trang) */
 (function(){
   if(document.body.classList.contains("fit-page"))return;
   const ad=document.querySelector(".shell > .ad");

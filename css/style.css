@@ -1,8 +1,8 @@
 :root {
-    /* === KÍCH THƯỚC POSTER QUẢNG CÁO: chỉnh 2 dòng dưới đây === */
+
     --ad-width: 150px;
     --ad-height: 600px;
-    /* === CHIỀU CAO LOGO === */
+
     --logo-height: 40px;
     --navy: #0b2a5b;
     --blue: #1560e8;
@@ -58,8 +58,6 @@ a {
     min-width: 0
 }
 
-/* Poster: phần trên là chữ + nút, phần dưới là hình */
-/* Poster: hình phủ kín, chữ + nút nằm ở lớp trên cùng đè lên hình */
 .ad {
     width: var(--ad-width);
     height: var(--ad-height);
@@ -420,7 +418,6 @@ a {
     }
 }
 
-/* Banner trái/phải: tỉ lệ cột đặt bằng --l, --r trên .banner-row; tỉ lệ khung hình mỗi banner đặt bằng --ratio */
 .banner-row {
     display: grid;
     grid-template-columns: minmax(0, var(--l, 1fr)) minmax(0, var(--r, 1fr));
@@ -563,7 +560,6 @@ a {
     display: block
 }
 
-/* Khung video dạng link (trang chủ) và icon ▶ dạng thẻ span */
 a.player {
     display: block;
     color: #fff
@@ -577,13 +573,12 @@ a.player {
 a.player:hover .btn-play {
     transform: scale(1.07)
 }
-/* ===== Navbar: icon mạng xã hội góc phải (mobile nằm dưới MORE) ===== */
+
 .nav-social{display:flex;gap:14px;align-items:center;padding:8px 0}
 .nav-social a{color:#c6d8f7;font-size:18px;line-height:1;transition:color .2s}
 .nav-social a:hover{color:#fff}
 @media(max-width:767px){.nav-social{padding:10px 0 14px}}
 
-/* ===== Banner: rộng 100% theo cột, chiều cao tự động theo hình ===== */
 .banner-row{align-items:start}
 .banner{display:block;aspect-ratio:auto;padding:0;min-height:0}
 .banner img{position:static;display:block;width:100%;height:auto;object-fit:initial}
@@ -591,16 +586,9 @@ a.player:hover .btn-play {
 .banner .btn-b{position:absolute;right:24px;top:50%;transform:translateY(-50%)}
 @media(max-width:767px){.banner{padding:0;min-height:0}.banner>div{left:14px}.banner .btn-b{right:14px}}
 
-/* ===== index-2: hàng 3 banner danh mục ===== */
 .banner-row.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:767px){.banner-row.cols-3{grid-template-columns:1fr}}
 
-
-/* header */
-/* khu nội dung: container ở giữa, 2 poster 2 bên cao bằng nội dung nên thẳng hàng trên/dưới */
-/* footer: cố định chiều cao, vẫn có container */
-
-/* ===== Trang chủ ===== */
 .home-main{display:grid;gap:20px;align-content:start}
 .top-row{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .top-row .player{aspect-ratio:16/9;border-radius:10px}
@@ -608,9 +596,7 @@ a.player:hover .btn-play {
 @media(min-width:576px){.top-banners{grid-template-columns:1fr 1fr}}
 .top-banners .banner{display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;padding:0;min-height:0}
 .top-banners .banner img{position:static;width:100%;height:100%;object-fit:cover;display:block}
-/* khung 16:9: main rộng 1028 -> video 684x385 (16:9), 2 banner 328x184 (16:9) cao bằng video; slider lấp phần còn lại */
 
-/* ===== Slider 6 Shows (hiện 3, trượt chậm dần đều) ===== */
 .show-slider{position:relative;min-height:0}
 .show-head{font-size:16px;font-weight:800;line-height:1.2;margin:0 0 10px;padding-left:10px;border-left:4px solid var(--blue)}
 .show-view{overflow:hidden;border-radius:10px}
@@ -624,7 +610,6 @@ a.player:hover .btn-play {
 @media(max-width:991px){.show-track{--n:2}}
 @media(max-width:575px){.show-track{--n:1}}
 
-/* ===== Trang Detail Opt 1 / Opt 2: video col-12, cột tin xuống dưới ===== */
 .detail-wide{display:flex;flex-direction:column;gap:12px}
 .detail-wide .back-link{font-weight:600;font-size:14px;color:var(--blue)}
 .detail-wide .player{aspect-ratio:16/9;border-radius:12px}
@@ -637,10 +622,7 @@ a.player:hover .btn-play {
 .news-grid .news{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fff}
 .news-grid .news:first-of-type{border-top:1px solid var(--line)}
 .news-grid .news:hover{border-color:var(--blue)}
-/* Opt 2: vừa khung 16:9 (main 1028x634) */
 
-
-/* ===== Nhãn LIVE UPDATES trên video chính (trang chủ) ===== */
 .live-badge{position:absolute;z-index:3;top:16px;left:16px;display:inline-flex;align-items:center;gap:8px;background:#e5252a;color:#fff;font-weight:800;font-size:12px;letter-spacing:.08em;padding:6px 14px 6px 12px;border-radius:99px;box-shadow:0 4px 14px rgba(229,37,42,.45)}
 .live-dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:livePulse 1.4s ease-out infinite}
 @keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
@@ -648,7 +630,6 @@ a.player:hover .btn-play {
 .top-row .player-cap{left:22px;right:22px;bottom:20px}
 .top-row .player-cap h1{color:#fff;font-size:22px;line-height:1.3;font-weight:800;margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 2px 10px rgba(0,0,0,.4)}
 
-/* ===== Khối Evening News ở trang Detail (làm lại): thẻ ngang có hình ===== */
 .news-box{background:transparent;border:0;padding:0;border-radius:0}
 .news-head{display:flex;align-items:baseline;gap:12px;margin:6px 0 12px}
 .news-head h3{margin:0;font-size:18px;font-weight:800;color:var(--navy);padding-left:12px;border-left:5px solid var(--blue)}
@@ -667,34 +648,27 @@ a.player:hover .btn-play {
 .news-go{font-size:12px;font-weight:600;color:var(--blue)}
 .news-go i{font-size:11px;transition:transform .2s}
 .news-grid .news:hover .news-go i{transform:translateX(4px)}
-/* Opt 2 (khung 16:9): chia lại chiều cao cho vừa */
 
-
-/* ===== Trang Detail: tiêu đề video nằm trong thumbnail (giống trang chủ) ===== */
 .detail-wide .player-cap{left:26px;right:26px;bottom:22px}
 .detail-wide .player-cap h1{color:#fff;font-size:26px;line-height:1.3;font-weight:800;margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 2px 10px rgba(0,0,0,.4)}
 .detail-wide .btn-play{z-index:2}
 
-/* ===== Các OPTION khối Evening News (chọn 1, xóa các option còn lại) ===== */
 .opt-label{display:inline-block;margin-bottom:10px;background:#fff4d6;color:#8a5a00;border:1px dashed #e0a800;font-weight:700;font-size:12px;padding:3px 10px;border-radius:6px}
 .news-opt+.news-opt{margin-top:30px}
 .news-meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
 .news-over{position:absolute;z-index:2;left:14px;right:14px;bottom:12px;color:#fff;font-weight:700;font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 .news-thumb.ov::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(5,20,50,.85))}
 
-/* Option B: thẻ dọc */
 .news-grid.v-b .news{display:block;padding:0;border:0;background:transparent;box-shadow:none}
 .news-grid.v-b .news:hover{transform:translateY(-4px);box-shadow:none}
 .news-grid.v-b .news-thumb{display:block;flex:none;border-radius:12px;box-shadow:0 4px 14px rgba(11,42,91,.18)}
 
-/* Option C: 1 tin lớn + 2 tin nhỏ */
 @media(min-width:768px){.news-grid.v-c{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:1fr 1fr}.news-grid.v-c .news.big{grid-row:1 / span 2}}
 .news-grid.v-c .news.big{display:block;position:relative;padding:0;border:0;overflow:hidden;border-radius:14px;min-height:210px;background:var(--navy)}
 .news-grid.v-c .news.big .news-thumb{position:absolute;inset:0;flex:none;aspect-ratio:auto;border-radius:0}
 .news-grid.v-c .news.big .news-over{font-size:20px;left:20px;right:20px;bottom:18px}
 .news-grid.v-c .news.big .news-cat{position:absolute;z-index:3;top:14px;left:14px;background:#fff}
 
-/* Option D: danh sách đánh số */
 .news-grid.v-d{grid-template-columns:1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .news-grid.v-d .news{border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:12px 18px;gap:18px}
 .news-grid.v-d .news:last-child{border-bottom:0}
@@ -704,13 +678,6 @@ a.player:hover .btn-play {
 .news-num{flex:0 0 38px;font-weight:800;font-size:26px;line-height:1;color:#9dbcf2}
 .news-chev{font-size:30px;line-height:1;color:var(--blue);padding-right:4px}
 
-/* Opt 2 (khung 16:9): video cao hơn vì bỏ dòng tiêu đề; vùng nội dung cuộn nhẹ khi đang xem nhiều option */
-
-
-/* =====================================================================
-   FOOTER GỌN (class "compact"): dùng chung cho Trang chủ và các trang Detail Opt
-   Muốn trang nào dùng footer này thì thêm class compact: <footer class="site-footer compact">
-   ===================================================================== */
 .site-footer.compact{font-size:13px}
 .site-footer.compact>.container{max-width:var(--fit-container,1320px);padding:22px 12px 6px!important}
 .site-footer.compact .row{display:flex;flex-wrap:nowrap;gap:clamp(24px,4vw,64px);align-items:flex-start;margin:0;--bs-gutter-x:0;--bs-gutter-y:0}
@@ -731,16 +698,9 @@ a.player:hover .btn-play {
   .site-footer.compact .row>.col-12{margin-left:0;width:100%}
 }
 
-/* =====================================================================
-   TRANG CHỦ + DETAIL OPT 2: VỪA 1 MÀN HÌNH (không cuộn), có CONTAINER giống trang Opt 1
-   - Navbar / footer rộng 100% màn hình; nội dung nằm trong container --fit-container (1320px).
-   - Trang chủ (body.fit-home): khối nội dung giữ tỉ lệ cố định và căn giữa, 2 poster 2 bên cao bằng nhau.
-   - Chỉ bật khi cửa sổ >= 992px rộng và >= 600px cao; nhỏ hơn thì trang cuộn bình thường.
-   ===================================================================== */
 :root{--fit-container:1320px;--fit-gap:24px;--fit-ratio:1.66;--ad-ratio:.25}
 @media(min-width:992px) and (min-height:600px){
-  /* Trang chủ: container tự THU HẸP theo chiều cao cửa sổ để mọi khối giữ đúng tỉ lệ 16:9 (không bị méo/cắt);
-     navbar, nội dung, footer dùng chung độ rộng này nên mép trái/phải luôn thẳng hàng */
+
   body.fit-home{
     --wi-max:calc(min(100vw,1320px) - 24px);
     --wi-h:calc(var(--avail-h) * (var(--fit-ratio) + var(--ad-ratio)) + var(--fit-gap));
@@ -755,18 +715,18 @@ a.player:hover .btn-play {
     --footer-h:clamp(134px,16vh,160px);
     --avail-h:calc(100vh - var(--hdr) - var(--footer-h) - 2 * var(--pad-y));
     height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
-  /* header */
+
   .fit-page .site-header{flex:none;height:var(--hdr)}
   .fit-page .site-header .navbar{height:var(--hdr);padding:0}
   .fit-page .site-header .container{max-width:var(--fit-container)}
   .fit-page .nav-social{padding:0}
-  /* nội dung */
+
   .fit-page .shell{flex:1;min-height:0;width:100%;max-width:var(--fit-container);margin:0 auto;padding:var(--pad-y) 12px;gap:var(--fit-gap);align-items:stretch}
   .fit-page .shell main{height:100%;min-height:0;flex:1;min-width:0}
   .fit-page .ad{display:block!important;position:relative;top:auto;width:var(--ad-width);height:100%;align-self:stretch}
   .fit-page .ad-top{padding:clamp(8px,1.6vh,12px) 8px}
   .fit-page .ad-top span{white-space:nowrap;font-size:clamp(10px,1.6vh,13px);padding:clamp(5px,1vh,7px) 4px}
-  /* footer: cố định chiều cao theo màn hình */
+
   .fit-page .site-footer{flex:none;height:var(--footer-h);margin-top:0;display:flex;flex-direction:column;font-size:clamp(11px,1.6vh,13px)}
   .fit-page .site-footer>.container{flex:1;min-height:0;padding:clamp(8px,1.8vh,18px) 12px 0!important}
   .fit-page .site-footer .logo{height:clamp(32px,4vh,34px)}
@@ -775,7 +735,6 @@ a.player:hover .btn-play {
   .fit-page .site-footer .social i{font-size:13px}
   .fit-page .site-footer .copy{flex:none;padding:clamp(4px,1vh,8px) 0}
 
-  /* ---- Trang chủ: khối nội dung tỉ lệ cố định, căn giữa (thoáng như trang Opt 1) ---- */
   .fit-home .shell{align-items:center;justify-content:center}
   .fit-home .shell main{flex:none;width:var(--main-w);height:var(--main-h)}
   .fit-home .ad{height:var(--main-h);width:calc(var(--main-h) * var(--ad-ratio));align-self:center}
@@ -791,7 +750,6 @@ a.player:hover .btn-play {
   .fit-page .show-item{aspect-ratio:auto;height:100%}
   .fit-page .show-head{margin-bottom:clamp(4px,1vh,10px)}
 
-  /* ---- Detail Opt 2: video chiếm phần còn lại, khối Evening News ở dưới ---- */
   .fit-page .detail-wide{height:100%;gap:10px;overflow-y:auto;overflow-x:hidden;padding-right:4px}
   .fit-page .detail-wide>*{flex:none}
   .fit-page .detail-wide>article{flex:1 0 clamp(260px,50vh,560px);display:flex}
@@ -800,20 +758,12 @@ a.player:hover .btn-play {
   .fit-page .detail-wide .player-cap h1{font-size:clamp(18px,2.8vh,26px)}
 }
 
-
-/* =====================================================================
-   POSTER QUẢNG CÁO DẠNG SLIDE (trang chủ): tự chuyển mỗi 3 giây
-   Tỉ lệ poster = --ad-ratio (rộng/cao, mặc định .25 = 1:4) -> đổi ở :root cho khớp hình quảng cáo
-   ===================================================================== */
 .ad-slider{overflow:hidden}
 .ad-track{display:flex;height:100%;transition:transform .8s cubic-bezier(.22,.61,.36,1)}
 .ad-track.no-anim{transition:none}
 .ad-slide{flex:0 0 100%;position:relative;display:block;height:100%;overflow:hidden;color:#fff}
 .ad-slide:hover{color:#fff}
 
-/* =====================================================================
-   FOOTER v2: cột logo (2 cột: logo | phone + email), slogan ở dưới, DirecTV canh số bên phải
-   ===================================================================== */
 .site-footer.compact .foot-brand{display:flex;flex-direction:column;gap:8px}
 .site-footer.compact .foot-brand-top{display:flex;align-items:center;gap:22px}
 .site-footer.compact .foot-logo{display:block;flex:none;line-height:0}
@@ -827,23 +777,17 @@ a.player:hover .btn-play {
 .site-footer.compact .chan{display:flex;justify-content:space-between;align-items:baseline;gap:32px}
 .site-footer.compact .chan .num{text-align:right;font-variant-numeric:tabular-nums}
 
-
-/* =====================================================================
-   CANH THẲNG CONTAINER: navbar, nội dung và footer cùng mép trái/phải (cùng --fit-container, cùng lề 12px)
-   ===================================================================== */
 .site-header .container{max-width:var(--fit-container,1320px)}
 .shell{max-width:var(--fit-container,1320px)}
 
-/* Footer 4 cột đều nhau: LOGO | DirecTV | Local TV | Cable TV */
 .site-footer.compact .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:start}
 .site-footer.compact .row>*{width:auto;min-width:0}
 @media(max-width:991px){.site-footer.compact .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}}
 @media(max-width:575px){.site-footer.compact .row{grid-template-columns:1fr}}
-/* DirecTV: "Film24H #2037" là hàng rộng nhất; "#2036" canh phải thẳng với "#2037" */
+
 .site-footer.compact .foot-direct{min-width:0;width:max-content;max-width:100%}
 .site-footer.compact .chan{gap:10px}
 
-/* Footer 4 khối: LOGO | DirecTV | Local TV | Cable TV - khoảng cách giữa các khối bằng nhau, khối đầu sát mép trái, khối cuối sát mép phải container */
 .site-footer.compact .row{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:24px;align-items:flex-start}
 .site-footer.compact .row>*{flex:0 1 auto;width:auto;min-width:0}
 @media(max-width:991px){.site-footer.compact .row{flex-wrap:wrap;justify-content:flex-start;gap:20px 40px}}
@@ -851,21 +795,21 @@ a.player:hover .btn-play {
 .site-footer.compact .row{gap:12px}
 @media(max-width:991px){.site-footer.compact .row{gap:20px 40px}}
 
-
-/* Footer: LOGO riêng bên trái; DirecTV / Local TV / Cable TV nhích sang phải, cách đều nhau, Cable TV sát mép phải */
 .site-footer.compact .row{justify-content:space-between;gap:12px}
 .site-footer.compact .foot-links{display:flex;align-items:flex-start;flex:0 1 auto;gap:clamp(14px,calc((var(--wi,1296px) - 740px) * .12 + 14px),80px)}
 .site-footer.compact .foot-links .foot-col{flex:0 0 auto;width:max-content}
 @media(max-width:991px){.site-footer.compact .foot-links{flex-wrap:wrap;gap:20px 36px}}
 
-
-/* ===== Banner quảng cáo MOBILE / TABLET (dưới 1200px): ảnh ngang 4:1, slide 3 giây =====
-   Từ 1200px trở lên dùng banner dọc bên phải (.ad); dưới 1200px .ad bị ẩn và .ad-m hiện ra. */
 .ad-m{display:none;position:relative;width:100%;aspect-ratio:4/1;overflow:hidden;border-radius:10px;background:var(--navy,#0b2a5b);margin:4px 0}
 .ad-m .ad-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ad-m .ad-top{padding:8px 10px}
 .ad-m .ad-top small{font-size:10px}
 .ad-m .ad-top span{align-self:flex-end;background:#fff;color:var(--blue,#1560e8);font-weight:700;font-size:11px;border-radius:6px;padding:4px 9px}
 @media(max-width:1199px){.ad-m{display:block}}
-/* trang chủ chế độ vừa 1 màn hình (>=992px, cao >=600px) vẫn dùng banner dọc */
+
 @media(min-width:992px) and (min-height:600px){.fit-page .ad-m{display:none}}
+
+@media(hover:hover){
+  .show-nav{opacity:0;pointer-events:none;transition:opacity .2s,background .2s,color .2s}
+  .show-slider:hover .show-nav{opacity:1;pointer-events:auto}
+}
